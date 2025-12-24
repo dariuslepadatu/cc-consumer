@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cc-consumer
+  namespace: cc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cc-consumer
+  template:
+    metadata:
+      labels:
+        app: cc-consumer
+    spec:
+      containers:
+        - name: cc-consumer
+          image: cc-consumer
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: cc-consumer-config
