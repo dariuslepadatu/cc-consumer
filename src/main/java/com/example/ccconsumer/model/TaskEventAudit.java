@@ -38,6 +38,18 @@ public class TaskEventAudit {
     @Column(name = "occurred_at", nullable = false)
     private Instant occurredAt;
 
+    @Column(name = "actor_user_id")
+    private UUID actorUserId;
+
+    @Column(name = "actor_username", length = 100)
+    private String actorUsername;
+
+    public UUID getActorUserId() { return actorUserId; }
+    public void setActorUserId(UUID actorUserId) { this.actorUserId = actorUserId; }
+
+    public String getActorUsername() { return actorUsername; }
+    public void setActorUsername(String actorUsername) { this.actorUsername = actorUsername; }
+
 
     public UUID getId() { return id; }
 

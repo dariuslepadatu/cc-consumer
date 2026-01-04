@@ -35,6 +35,10 @@ public class TaskAuditQueryService {
         dto.setStatus(e.getStatus());
         dto.setAssigneeId(e.getAssigneeId());
         dto.setOccurredAt(e.getOccurredAt());
+        dto.setActorUserId(e.getActorUserId());
+        dto.setActorUsername(e.getActorUsername());
+
+
         return dto;
     }
 }

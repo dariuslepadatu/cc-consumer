@@ -13,15 +13,21 @@ public class TaskEvent {
     private UUID assigneeId;
     private Instant occurredAt;
 
+    private UUID actorUserId;
+    private String actorUsername;
+
     public TaskEvent() {}
 
-    public TaskEvent(TaskEventType type, UUID taskId, UUID projectId, TaskStatus status, UUID assigneeId, Instant occurredAt) {
+    public TaskEvent(TaskEventType type, UUID taskId, UUID projectId, TaskStatus status,
+                     UUID assigneeId, Instant occurredAt, UUID actorUserId, String actorUsername) {
         this.type = type;
         this.taskId = taskId;
         this.projectId = projectId;
         this.status = status;
         this.assigneeId = assigneeId;
         this.occurredAt = occurredAt;
+        this.actorUserId = actorUserId;
+        this.actorUsername = actorUsername;
     }
 
     public TaskEventType getType() { return type; }
@@ -51,6 +57,24 @@ public class TaskEvent {
                 ", status=" + status +
                 ", assigneeId=" + assigneeId +
                 ", occurredAt=" + occurredAt +
+                ", actorUserId=" + actorUserId +
+                ", actorUsername='" + actorUsername + '\'' +
                 '}';
+    }
+
+    public UUID getActorUserId() {
+        return actorUserId;
+    }
+
+    public void setActorUserId(UUID actorUserId) {
+        this.actorUserId = actorUserId;
+    }
+
+    public String getActorUsername() {
+        return actorUsername;
+    }
+
+    public void setActorUsername(String actorUsername) {
+        this.actorUsername = actorUsername;
     }
 }

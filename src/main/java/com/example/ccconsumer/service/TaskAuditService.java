@@ -25,6 +25,9 @@ public class TaskAuditService {
         audit.setAssigneeId(event.getAssigneeId());
         audit.setOccurredAt(event.getOccurredAt());
 
+        audit.setActorUserId(event.getActorUserId());
+        audit.setActorUsername(event.getActorUsername());
+
         repo.save(audit);
     }
 }
