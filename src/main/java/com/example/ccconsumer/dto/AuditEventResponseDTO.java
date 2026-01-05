@@ -15,6 +15,9 @@ public class AuditEventResponseDTO {
     private UUID assigneeId;
     private Instant occurredAt;
 
+    private UUID actorUserId;
+    private String actorUsername;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
@@ -35,4 +38,10 @@ public class AuditEventResponseDTO {
 
     public Instant getOccurredAt() { return occurredAt; }
     public void setOccurredAt(Instant occurredAt) { this.occurredAt = occurredAt; }
+
+    public UUID getActorUserId() { return actorUserId; }
+    public void setActorUserId(UUID actorUserId) { this.actorUserId = actorUserId; }
+
+    public String getActorUsername() { return actorUsername; }
+    public void setActorUsername(String actorUsername) { this.actorUsername = actorUsername; }
 }
