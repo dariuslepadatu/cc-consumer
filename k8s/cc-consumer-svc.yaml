@@ -14,3 +14,4 @@ spec:
       port: 8300
       targetPort: 8300
       nodePort: 30300
+    
