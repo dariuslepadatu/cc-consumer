@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: cc-consumer
   namespace: cc
+  labels:
+    app: cc-consumer
 spec:
   type: NodePort
   selector:
@@ -12,3 +14,4 @@ spec:
       port: 8300
       targetPort: 8300
       nodePort: 30300
+    

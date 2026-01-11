@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: cc-consumer
   namespace: cc
+  labels:
+    app: cc-consumer
 spec:
   replicas: 1
   selector:
@@ -17,6 +19,23 @@ spec:
         - name: cc-consumer
           image: cc-consumer
           imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8300
           envFrom:
             - configMapRef:
                 name: cc-consumer-config
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8300
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8300
+            initialDelaySeconds: 20
+            periodSeconds: 20
